@@ -1,0 +1,19 @@
+-- Saved delivery addresses (user ke apne)
+
+CREATE TABLE IF NOT EXISTS user_addresses (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  address VARCHAR(500) NOT NULL,
+  lat DECIMAL(10,7) NOT NULL,
+  lng DECIMAL(10,7) NOT NULL,
+  landmark VARCHAR(190) NULL,
+  city VARCHAR(100) NULL,
+  state VARCHAR(100) NULL,
+  pincode VARCHAR(12) NULL,
+  address_type ENUM('home','work','other') NOT NULL DEFAULT 'home',
+  is_default TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_user (user_id),
+  CONSTRAINT fk_addr_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
